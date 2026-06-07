@@ -218,6 +218,36 @@ test({
 		`),
 
 		testCase(outdent`
+			for (let i = 0, j = arr.length; i < j; i += 1) {
+				const element = arr[i];
+				console.log(element);
+			}
+		`, outdent`
+			for (const element of arr) {
+				console.log(element);
+			}
+		`),
+
+		testCase(outdent`
+			for (let i = 0, j = arr.length; i < j; i += 1) {
+				const element = arr[i];
+				console.log(i, element);
+			}
+		`, outdent`
+			for (const [i, element] of arr.entries()) {
+				console.log(i, element);
+			}
+		`),
+
+		// Cached length is used in the body, fixer should not apply
+		testCase(outdent`
+			for (let i = 0, j = arr.length; i < j; i += 1) {
+				const element = arr[i];
+				console.log(j, element);
+			}
+		`),
+
+		testCase(outdent`
 			for (let i = 0; i < arr.length; ++i) {
 				const el = arr[i];
 				console.log(i, el);
